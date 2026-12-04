@@ -31,6 +31,7 @@ WMO_CODES = {
 
 
 def describe_code(code: int) -> str:
+    """Renvoie le libellé du code WMO, ou « Inconnu »."""
     if code not in WMO_CODES:
         logger.warning("Code météo WMO inconnu : %s", code)
     return WMO_CODES.get(code, "Inconnu")

@@ -5,6 +5,8 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Place:
+    """Lieu géocodé (nom, pays, coordonnées en degrés)."""
+
     name: str
     country: str
     latitude: float
@@ -13,6 +15,8 @@ class Place:
 
 @dataclass(frozen=True)
 class Current:
+    """Météo actuelle : température (°C), vent (km/h), code WMO."""
+
     temperature: float
     wind_speed: float
     code: int
@@ -20,6 +24,8 @@ class Current:
 
 @dataclass(frozen=True)
 class Day:
+    """Prévision d'un jour : températures (°C), pluie (mm), code WMO."""
+
     date: str
     t_min: float
     t_max: float

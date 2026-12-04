@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 def setup_logging(verbose: int) -> None:
+    """Configure le niveau de log : 0 = CRITICAL, 1 = INFO, 2 et plus = DEBUG."""
     levels = {0: logging.CRITICAL, 1: logging.INFO}
     logging.basicConfig(
         level=levels.get(verbose, logging.DEBUG),

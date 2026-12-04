@@ -6,7 +6,7 @@ authors = [
     {name = "William  TRILLO",email = "william.trillo@icloud.com"}
 ]
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12, <4"
 keywords = ["cli", "weather", "open-meteo"]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -46,5 +46,6 @@ build-backend = "poetry.core.masonry.api"
 dev = [
     "pytest (>=9.2.0,<10.0.0)",
     "ruff (>=0.17.5,<0.18.0)",
-    "pre-commit (>=4.7.0,<5.0.0)"
+    "pre-commit (>=4.7.0,<5.0.0)",
+    "pdoc (>=16.0.0,<17.0.0)"
 ]

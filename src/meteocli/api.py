@@ -18,6 +18,7 @@ class WeatherError(Exception):
 
 
 def _get_json(url: str, params: dict) -> dict:
+    """Envoie un GET et renvoie le JSON ; lève WeatherError si la requête échoue."""
     logger.debug("Requête GET %s avec %s", url, params)
     try:
         response = requests.get(url, params=params, timeout=TIMEOUT)
@@ -31,6 +32,7 @@ def _get_json(url: str, params: dict) -> dict:
 
 
 def geocode(city: str) -> Place:
+    """Renvoie le lieu correspondant à city ; lève WeatherError s'il est introuvable."""
     data = _get_json(GEOCODING_URL, {"name": city, "count": 1, "language": "fr"})
     results = data.get("results")
     if not results:
@@ -43,6 +45,7 @@ def geocode(city: str) -> Place:
 
 
 def fetch_forecast(latitude: float, longitude: float, days: int) -> dict:
+    """Renvoie le JSON brut des prévisions sur days jours pour ces coordonnées."""
     logger.info("Récupération des prévisions sur %d jour(s)", days)
     return _get_json(
         FORECAST_URL,
