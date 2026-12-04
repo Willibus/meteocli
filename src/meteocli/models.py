@@ -1,4 +1,5 @@
 """Modèles de données et analyse de la réponse Open-Meteo."""
+
 from dataclasses import dataclass
 
 
@@ -39,6 +40,7 @@ def parse_forecast(data: dict) -> tuple[Current, list[Day]]:
             d["temperature_2m_max"],
             d["precipitation_sum"],
             d["weather_code"],
+            strict=True,
         )
     ]
     return current, days

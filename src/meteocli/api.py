@@ -1,4 +1,5 @@
 """Appels HTTP vers l'API Open-Meteo (gratuite, sans clé)."""
+
 import requests
 
 from meteocli.models import Place
