@@ -1,8 +1,12 @@
 """Appels HTTP vers l'API Open-Meteo (gratuite, sans clé)."""
 
+import logging
+
 import requests
 
 from meteocli.models import Place
+
+logger = logging.getLogger(__name__)
 
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
@@ -14,24 +18,32 @@ class WeatherError(Exception):
 
 
 def _get_json(url: str, params: dict) -> dict:
+    logger.debug("Requête GET %s avec %s", url, params)
     try:
         response = requests.get(url, params=params, timeout=TIMEOUT)
         response.raise_for_status()
-        return response.json()
+        data = response.json()
     except requests.RequestException as exc:
+        logger.error("Échec de la requête vers %s : %s", url, exc)
         raise WeatherError(f"Erreur réseau : {exc}") from exc
+    logger.debug("Réponse HTTP %s reçue de %s", response.status_code, url)
+    return data
 
 
 def geocode(city: str) -> Place:
     data = _get_json(GEOCODING_URL, {"name": city, "count": 1, "language": "fr"})
     results = data.get("results")
     if not results:
+        logger.warning("Aucun résultat de géocodage pour %r", city)
         raise WeatherError(f"Ville introuvable : {city}")
     r = results[0]
-    return Place(r["name"], r.get("country", ""), r["latitude"], r["longitude"])
+    place = Place(r["name"], r.get("country", ""), r["latitude"], r["longitude"])
+    logger.info("Ville trouvée : %s (%s, %s)", place.name, place.latitude, place.longitude)
+    return place
 
 
 def fetch_forecast(latitude: float, longitude: float, days: int) -> dict:
+    logger.info("Récupération des prévisions sur %d jour(s)", days)
     return _get_json(
         FORECAST_URL,
         {

@@ -1,5 +1,10 @@
 """Conversion des codes météo WMO en texte lisible."""
 
+import logging
+
+logger = logging.getLogger(__name__)
+
+
 WMO_CODES = {
     0: "Ciel dégagé",
     1: "Plutôt dégagé",
@@ -26,4 +31,6 @@ WMO_CODES = {
 
 
 def describe_code(code: int) -> str:
+    if code not in WMO_CODES:
+        logger.warning("Code météo WMO inconnu : %s", code)
     return WMO_CODES.get(code, "Inconnu")

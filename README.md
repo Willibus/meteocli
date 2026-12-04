@@ -16,7 +16,7 @@ poetry install
 ```
 
 ## Utilisation
-exemples d'utilisation 
+exemples d'utilisation
 ```bash
 poetry run meteocli Lyon --days 3
 poetry run meteocli --help
@@ -46,14 +46,14 @@ Installer la wheel produite : `pip install dist/meteocli-0.2.0-py3-none-any.whl`
 ```
 meteocli/
 ├── src/meteocli/
-│   ├── api.py            
-│   ├── models.py         
+│   ├── api.py
+│   ├── models.py
 │   ├── weather_codes.py  # codes WMO -> texte
-│   └── cli.py            
+│   └── cli.py
 ├── tests/
-│   └── test_meteocli.py  
+│   └── test_meteocli.py
 ├── pyproject.toml        # métadonnées, dépendances, scripts
-├── poetry.lock           
+├── poetry.lock
 ├── .gitignore
 └── README.md
 ```
