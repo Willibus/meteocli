@@ -4,7 +4,7 @@ CLI Python qui affiche la météo actuelle et les prévisions d'une ville
 grâce à l'API publique [Open-Meteo](https://open-meteo.com/) (sans clé API).
 
 ## Prérequis
-- Python >= 3.10
+- Python >= 3.12
 - [Poetry](https://python-poetry.org/docs/) >= 2.0
 - Une connexion internet
 
@@ -32,7 +32,7 @@ poetry run ruff check .
 ```bash
 poetry build        # génère dist/*.whl et dist/*.tar.gz
 ```
-Installer la wheel produite : `pip install dist/meteocli-0.2.0-py3-none-any.whl`
+Installer la wheel produite : `pip install dist/meteocli-0.3.0-py3-none-any.whl`
 
 ## Usage de l'outil de build (Poetry)
 | Tâche | Commande |
@@ -59,5 +59,23 @@ meteocli/
 ```
 
 
+## Journalisation
+`-v` affiche les messages INFO, `-vv` ajoute DEBUG.
+
+## Analyse statique et hooks
+```bash
+poetry install
+poetry run ruff check .              # configuration : pyproject.toml
+poetry run pre-commit install        # configuration : .pre-commit-config.yaml
+poetry run pre-commit run --all-files
+```
+
+## Documentation
+- [Tutoriel](docs/tutorials/tutorial.md)
+- Référence (générée dans `docs/api/`) : `poetry run pdoc meteocli -o docs/api`
+
+## Contribuer
+Les issues et pull requests sont bienvenues. Lancez les tests et Ruff avant de proposer un changement.
+
 ## Licence
-MIT
+[MIT](LICENSE)
